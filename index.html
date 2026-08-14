@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shantanu Advanced DATABOX Studio</title>
+    <title>Shantanu DATABOX Enterprise Grid</title>
 
     <!-- Luckysheet Full CSS & Fonts -->
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/css/pluginsCss.css' />
@@ -17,19 +17,20 @@
     <script src="https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/luckysheet.umd.js"></script>
 
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        #header { height: 42px; background-color: #107c41; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+        #header { height: 42px; background-color: #107c41; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font-weight: bold; font-size: 13px; }
         #excel-container { width: 100%; height: calc(100vh - 42px); position: absolute; top: 42px; left: 0; }
+        .shortcut-badge { background-color: #0b532c; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
     </style>
 </head>
 <body>
 
     <div id="header">
-        <span>📊 Shantanu DATABOX Studio (Shortcuts & Multi-Sheet Formulas Enabled)</span>
-        <span style="font-size: 12px; font-weight: normal;">Enterprise Grade Grid</span>
+        <span>📊 DATABOX Studio (All Shortcuts Active)</span>
+        <span class="shortcut-badge">Pivot: Ctrl+Shift+P | AutoSum: Ctrl+Shift+S | Filter: Ctrl+Shift+F</span>
     </div>
 
-    <!-- Main Excel Sheet Viewport -->
+    <!-- Main Excel Container Viewport -->
     <div id="excel-container"></div>
 
     <script>
@@ -39,52 +40,71 @@
                 title: 'DATABOX Workbook',
                 lang: 'en',
                 
-                // Full UI & Shortcut Controls
+                // Toolbar & Full Features
                 showtoolbar: true,
                 showtoolbarConfig: {},
                 showinfobar: true,
                 showsheetbar: true,
                 showstatisticBar: true,
                 enableAddRow: true,
-                enableAddBackTop: true,
+                enablePivotTable: true,
                 allowCopy: true,
                 
-                // Pre-loaded sample data demonstrating VLOOKUP with locked range
-                data: [
-                    {
-                        "name": "Sheet1",
-                        "status": "1",
-                        "order": "0",
-                        "celldata": [
-                            { "r": 0, "c": 0, "v": { "v": "Name", "bg": "#d9ebd9", "bl": 1 } },
-                            { "r": 0, "c": 1, "v": { "v": "Code", "bg": "#d9ebd9", "bl": 1 } },
-                            { "r": 1, "c": 0, "v": { "v": "shantanu" } },
-                            { "r": 1, "c": 1, "v": { "v": 243 } },
-                            { "r": 2, "c": 0, "v": { "v": "mohit" } },
-                            { "r": 2, "c": 1, "v": { "v": 432 } },
-                            { "r": 3, "c": 0, "v": { "v": "pawan" } },
-                            { "r": 3, "c": 1, "v": { "v": 234 } },
-                            { "r": 4, "c": 0, "v": { "v": "shivani" } },
-                            { "r": 4, "c": 1, "v": { "v": 24 } },
-                            
-                            // Lookup Section
-                            { "r": 6, "c": 0, "v": { "v": "Lookup Name", "bg": "#e6f2ff", "bl": 1 } },
-                            { "r": 6, "c": 1, "v": { "v": "Result (=VLOOKUP)", "bg": "#e6f2ff", "bl": 1 } },
-                            { "r": 7, "c": 0, "v": { "v": "mohit" } },
-                            { "r": 7, "c": 1, "v": { "v": "=VLOOKUP(A8,$A$2:$B$5,2,FALSE)", "f": "=VLOOKUP(A8,$A$2:$B$5,2,FALSE)" } },
-                            { "r": 8, "c": 0, "v": { "v": "shantanu" } },
-                            { "r": 8, "c": 1, "v": { "v": "=VLOOKUP(A9,$A$2:$B$5,2,FALSE)", "f": "=VLOOKUP(A9,$A$2:$B$5,2,FALSE)" } }
-                        ]
-                    },
-                    {
-                        "name": "Sheet2",
-                        "status": "0",
-                        "order": "1",
-                        "celldata": [
-                            { "r": 0, "c": 0, "v": { "v": "Cross-Sheet Test", "bl": 1 } }
-                        ]
+                data: [{
+                    "name": "Sheet1",
+                    "status": "1",
+                    "order": "0",
+                    "celldata": [
+                        { "r": 0, "c": 0, "v": { "v": "Item Name", "bg": "#d9ebd9", "bl": 1 } },
+                        { "r": 0, "c": 1, "v": { "v": "Qty", "bg": "#d9ebd9", "bl": 1 } },
+                        { "r": 0, "c": 2, "v": { "v": "Price", "bg": "#d9ebd9", "bl": 1 } },
+                        { "r": 0, "c": 3, "v": { "v": "Total", "bg": "#d9ebd9", "bl": 1 } },
+                        { "r": 1, "c": 0, "v": { "v": "Sample Box A" } },
+                        { "r": 1, "c": 1, "v": { "v": 10 } },
+                        { "r": 1, "c": 2, "v": { "v": 250 } },
+                        { "r": 1, "c": 3, "v": { "v": "=B2*C2", "f": "=B2*C2" } }
+                    ]
+                }]
+            });
+
+            // CUSTOM SHORTCUT LISTENER ENGINE FOR WEB APP
+            document.addEventListener('keydown', function(e) {
+                // Check if Ctrl + Shift are pressed together
+                if (e.ctrlKey && e.shiftKey) {
+                    const key = e.key.toLowerCase();
+                    
+                    // 1. Ctrl + Shift + P -> Pivot Table
+                    if (key === 'p') {
+                        e.preventDefault();
+                        if(luckysheet.pivotTable) {
+                            luckysheet.pivotTable.createPivotTable();
+                        }
                     }
-                ]
+                    
+                    // 2. Ctrl + Shift + S -> AutoSum
+                    if (key === 's') {
+                        e.preventDefault();
+                        luckysheet.insertFormula('SUM');
+                    }
+
+                    // 3. Ctrl + Shift + F -> Toggle Filter
+                    if (key === 'f') {
+                        e.preventDefault();
+                        luckysheet.createFilter();
+                    }
+
+                    // 4. Ctrl + Shift + I -> Insert Row Above
+                    if (key === 'i') {
+                        e.preventDefault();
+                        luckysheet.insertRow();
+                    }
+
+                    // 5. Ctrl + Shift + D -> Delete Selected Row
+                    if (key === 'd') {
+                        e.preventDefault();
+                        luckysheet.deleteRow();
+                    }
+                }
             });
         };
     </script>
