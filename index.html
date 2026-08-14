@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shantanu Personal Excel Studio</title>
-    <!-- Luckysheet CDN (Excel Engine) -->
+    <title>Shantanu Advanced Excel Studio</title>
+
+    <!-- Luckysheet Full CSS & Fonts -->
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/css/pluginsCss.css' />
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/plugins.css' />
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/css/luckysheet.css' />
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/assets/iconfont/iconfont.css' />
-    
+
+    <!-- JSZip & Luckysheet Core Engine -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/js/plugin.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/luckysheet.umd.js"></script>
+
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: Arial, sans-serif; }
         #header { height: 40px; background-color: #107c41; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font-weight: bold; font-size: 14px; }
@@ -20,21 +23,31 @@
     </style>
 </head>
 <body>
+
     <div id="header">
-        <span>📊 Shantanu Company Excel Studio</span>
-        <span style="font-size: 12px; font-weight: normal;">Free Lifetime Excel Grid</span>
+        <span>📊 Shantanu Advanced Excel Studio (All Formulas Enabled)</span>
+        <span style="font-size: 12px; font-weight: normal;">Lifetime Free Enterprise Edition</span>
     </div>
+
+    <!-- Main Excel Sheet Viewport -->
     <div id="excel-container"></div>
+
     <script>
         window.onload = function() {
             luckysheet.create({
                 container: 'excel-container',
-                title: 'Company Data Sheet',
+                title: 'Shantanu DATABOX Sheet',
                 lang: 'en',
-                showinfobar: true,
-                showsheetbar: true,
-                showstatisticBar: true,
-                enableAddRow: true,
+                
+                // Formula & UI Controls
+                showtoolbar: true,         // Top Toolbar
+                showtoolbarConfig: {},     // All Toolbar options
+                showinfobar: true,         // Info bar on top
+                showsheetbar: true,        // Bottom Sheet Tabs (Sheet1, Sheet2)
+                showstatisticBar: true,    // Bottom Status Bar (SUM, AVERAGE preview)
+                enableAddRow: true,        // Allow adding new rows
+                enableAddBackTop: true,    // Scroll to top button
+                
                 data: [{
                     "name": "Sheet1",
                     "status": "1",
@@ -43,7 +56,11 @@
                         { "r": 0, "c": 0, "v": { "v": "Item Name", "bg": "#d9ebd9", "bl": 1 } },
                         { "r": 0, "c": 1, "v": { "v": "Qty", "bg": "#d9ebd9", "bl": 1 } },
                         { "r": 0, "c": 2, "v": { "v": "Rate", "bg": "#d9ebd9", "bl": 1 } },
-                        { "r": 0, "c": 3, "v": { "v": "Total", "bg": "#d9ebd9", "bl": 1 } }
+                        { "r": 0, "c": 3, "v": { "v": "Total (=B2*C2)", "bg": "#d9ebd9", "bl": 1 } },
+                        { "r": 1, "c": 0, "v": { "v": "Sample Product" } },
+                        { "r": 1, "c": 1, "v": { "v": 10 } },
+                        { "r": 1, "c": 2, "v": { "v": 500 } },
+                        { "r": 1, "c": 3, "v": { "v": "=B2*C2", "f": "=B2*C2" } }
                     ]
                 }]
             });
